@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spider-Man URL Detector</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg,#001f3f,#8B0000);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    width:90%;
+    max-width:500px;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border:2px solid red;
+    border-radius:20px;
+    padding:30px;
+    text-align:center;
+    color:white;
+    box-shadow:0 0 20px red;
+}
+
+h1{
+    color:#ff4444;
+    margin-bottom:20px;
+}
+
+.spider{
+    font-size:60px;
+    margin-bottom:15px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    margin:15px 0;
+    font-size:16px;
+}
+
+button{
+    background:red;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:16px;
+    transition:0.3s;
+}
+
+button:hover{
+    background:darkred;
+}
+
+#result{
+    margin-top:20px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.good{
+    color:#00ff66;
+}
+
+.bad{
+    color:#ff3333;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="spider">🕷️</div>
+
+    <h1>Spider-Man URL Detector</h1>
+
+    <input
+        type="text"
+        id="urlInput"
+        placeholder="Enter URL (https://google.com)"
+    >
+
+    <button onclick="checkURL()">
+        Check URL
+    </button>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+
+function checkURL(){
+
+    let url = document.getElementById("urlInput").value.trim();
+    let result = document.getElementById("result");
+
+    if(url === ""){
+        result.innerHTML = "❌ Enter a URL";
+        result.className = "bad";
+        return;
+    }
+
+    try{
+
+        let parsed = new URL(url);
+        let domain = parsed.hostname.toLowerCase();
+
+        const suspiciousPatterns = [
+            /google\d+/,
+            /facebo+\d+/,
+            /amazo+n\d+/,
+            /paypa+l\d+/,
+            /\d{2,}/
+        ];
+
+        let suspicious = suspiciousPatterns.some(pattern =>
+            pattern.test(domain)
+        );
+
+        if(suspicious){
+            result.innerHTML =
+            "❌ SUSPICIOUS / WRONG URL";
+            result.className = "bad";
+        }
+        else{
+            result.innerHTML =
+            "✅ LEGITIMATE URL";
+            result.className = "good";
+        }
+
+    }
+    catch(error){
+
+        result.innerHTML =
+        "❌ INVALID URL FORMAT";
+        result.className = "bad";
+
+    }
+}
+
+</script>
+
+</body>
+</html>
